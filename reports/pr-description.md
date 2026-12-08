@@ -6,7 +6,7 @@ Status of this document: PR PREPARATION ONLY. NOT published, NOT approved for me
 
 Add amenity and property type filters to accommodation search page
 
-(No ticket number is known, so none is used. No existing PR convention can be checked because there is no Git history.)
+(No ticket number is known, so none is used. The repository has a single "Initial commit", so there is no existing PR convention to follow.)
 
 ## 2. Summary
 
@@ -18,7 +18,7 @@ The user story asks for amenity and property type filters on accommodation searc
 
 ## 4. Changes Made
 
-Not a Git repository, so there is no diff. The lists below come from the folder contents and the reviewed reports.
+All files below are already contained in the single commit `32bae87` ("Initial commit") on `main`, which is identical to `origin/main` (https://github.com/Prasan19/claude_capstone.git). The working tree is clean, so there is currently no diff to review. The lists below come from the folder contents and the reviewed reports.
 
 ### Files added
 - `src/index.html`, `src/styles.css`, `src/main.js` (page shell, styles, controller and only state holder)
@@ -101,7 +101,7 @@ Verdict: APPROVE, no CRITICAL or MAJOR findings (`reports/code-review.md`). Huma
 - The `outline: none` rule at `src/styles.css:68` has a replacement outline by CSS inspection only, not visually confirmed.
 - Open questions OQ-02, OQ-04, OQ-05, OQ-06, OQ-08, OQ-10 remain on stated assumptions.
 - Sample data only; no persistence; filters reset on reload and are not shareable by URL.
-- Documents: no `implementation-report.md` or `test-cases.md` was produced; test case IDs live in `reports/impl-plan.md` and test sources. Git status, staged-change review and secret history checks were impossible.
+- Documents: no `implementation-report.md` or `test-cases.md` was produced; test case IDs live in `reports/impl-plan.md` and test sources. Git state was inspected at Stage 8 (read-only): branch `main`, clean tree, in sync with `origin/main`. A staged-change review and full secret-history scan were not performed.
 
 ## 10. Breaking Changes
 
@@ -115,7 +115,7 @@ None. This is a new build with no prior version or API.
 - Tests: `npm run test:unit`, `npm run test:e2e`, `npm run audit`.
 - `scripts/serve.js` is for development only. For static hosting, set the same security headers (CSP including `frame-ancestors`, `nosniff`) on the host.
 - No database, migration, environment variables or secrets.
-- No Git repository exists. Branch creation, commit, push and PR publication all require explicit human approval and prior setup (for example `git init`, remote creation). The pr agent performed none of these. Before committing, a human should review status, check for secrets, and make sure `node_modules/` and `test-results/` stay excluded.
+- Git state: branch `main`, one commit (`32bae87`), identical to `origin/main`, clean working tree. Everything is already on `main`, so a PR needs a feature branch with a real diff against `main` (for example, a new branch from before the application commit, or future changes). Branch creation, commit, push and PR publication require explicit human approval. No Git write action was performed at this stage. Before committing, review status, check for secrets, and keep `node_modules/` and `test-results/` excluded.
 
 ## 12. Reviewer Checklist
 
@@ -135,9 +135,9 @@ None. This is a new build with no prior version or API.
 ## 13. Approval Status
 
 - Stages 1-7: recorded as APPROVED in `reports/workflow-status.md` (Requirements rev 2, Architecture rev 2, Design Review, Planning, Implementation, Code Review with F-01..F-04 accepted, Verification PARTIAL accepted). The pr agent could not verify these approvals independently.
-- Stage 8 (PR Preparation): this document is prepared and awaits human review. It is not approved.
+- Stage 8 (PR Preparation): status READY_FOR_HUMAN_REVIEW. This document and `reports/CHANGELOG-entry.md` were approved by the human on 2026-12-08. Approval of the documents is not approval to merge. This PR was opened for review only and must not be merged without separate human approval.
 - Human decisions on record: OQ-01 build a basic page (D-01); OQ-03 filter logic (D-02); Playwright dev-only; NFR targets accepted as assumptions (D-03); Chromium-only and no-axe accepted (PD-03, PD-04); verification PARTIAL accepted; F-01..F-04 accepted; F-09 disputed.
-- Preparing this description does not mean a PR was created, published or approved for merge. No branch, commit, push or remote PR was made, and none can be made until a Git repository exists and a human explicitly authorizes it.
+- The human authorized branch, commit, push and PR creation on 2026-12-08 (branch `feature/sdlc-stage-8-documentation`). Merge is not authorized and requires separate human approval.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
