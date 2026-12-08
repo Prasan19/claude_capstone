@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'git commit' && ! test -f docs/impl-plan.md; then echo 'Blocked: docs/impl-plan.md must exist before committing code.' && exit 1; fi"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm test --silent || echo 'Tests failed — fix before continuing'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -rl 'TODO: Not Found' docs/ && echo 'Reminder: unresolved Not Found items exist' || true"
+          }
+        ]
+      }
+    ]
+  }
+}
